@@ -1,0 +1,16 @@
+[
+{
+  "modid": "safezone",
+  "name": "Let Me See It",
+  "description": "Applies console-like safe zone to in-game UI.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "https://tenkuma.org",
+  "updateUrl": "https://github.com/adrianvic/LetMeSeeIt",
+  "authorList": ["tenkuma"],
+  "credits": "tenkuma",
+  "logoFile": "logo.png",
+  "screenshots": [],
+  "dependencies": []
+}
+]
