@@ -13,4 +13,4 @@ The configuration lies inside `.minecraft/config/safezone.cfg` and is self-docum
 Forge fires events when rendering most of the GUI, this mod listens and moves these. For ones not exposed, it extends the element class and replaces the drawing function.
 
 ## Compatibility
-I made this plugin for 1.10.2, but you can contribute with code for other versions, issues asking for other versions or reporting more already working versions. This can be done in the **project issue tracker** or by emailing **modrinth@tenkuma.org**.
+I made this mod for 1.10.2, but you can contribute with code for other versions, issues asking for other versions or reporting more already working versions. This can be done in the **project issue tracker** or by emailing **modrinth@tenkuma.org**.
