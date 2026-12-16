@@ -11,6 +11,6 @@
   "credits": "tenkuma",
   "logoFile": "logo.png",
   "screenshots": [],
-  "dependencies": []
+  "dependencies": ["mixinbooter"]
 }
 ]

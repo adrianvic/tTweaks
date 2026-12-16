@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = SafeZone.modId, name = SafeZone.name, version = "@MODVERSION@", acceptedMinecraftVersions = "@GAMEVERSION@")
+@Mod(modid = SafeZone.modId, name = SafeZone.name, version = "@MODVERSION@", acceptedMinecraftVersions = "@GAMEVERSION@", dependencies = "required-after:mixinbooter")
 public class SafeZone {
     public static final String modId = "safezone";
     public static final String name = "Let Me See It!";
