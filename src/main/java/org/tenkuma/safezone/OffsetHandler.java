@@ -53,7 +53,8 @@ public class OffsetHandler {
                     RenderGameOverlayEvent.ElementType.CHAT,
                     RenderGameOverlayEvent.ElementType.EXPERIENCE,
                     RenderGameOverlayEvent.ElementType.ARMOR,
-                    RenderGameOverlayEvent.ElementType.JUMPBAR
+                    RenderGameOverlayEvent.ElementType.JUMPBAR,
+                    RenderGameOverlayEvent.ElementType.AIR
             );
 
     private static final Set<RenderGameOverlayEvent.ElementType> topElements = EnumSet.of(RenderGameOverlayEvent.ElementType.BOSSHEALTH);
