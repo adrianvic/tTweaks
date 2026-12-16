@@ -1,29 +1,51 @@
 buildscript {
+    def targetMc = project.findProperty('mcVersion') ?: '1.10.2'
+    def fgVersion = targetMc.startsWith('1.8') ? '2.1-SNAPSHOT' :
+            targetMc.startsWith('1.12') ? '2.3-SNAPSHOT' : '2.2-SNAPSHOT'
+
     repositories {
         jcenter()
         maven { url = "http://files.minecraftforge.net/maven" }
+        maven { url = "https://repo.spongepowered.org/maven" }
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.2-SNAPSHOT'
+        classpath "net.minecraftforge.gradle:ForgeGradle:${fgVersion}"
+        classpath 'org.spongepowered:mixingradle:0.6-SNAPSHOT'
     }
 }
 apply plugin: 'net.minecraftforge.gradle.forge'
 //Only edit below this line, the above code adds and enables the nessasary things for Forge to be setup.
+apply plugin: 'org.spongepowered.mixin'
 
-sourceCompatibility = JavaVersion.VERSION_1_8
-targetCompatibility = JavaVersion.VERSION_1_8
+def mcConfigs = [
+    '1.8.9' : [forge: '1.8.9-11.15.1.2318-1.8.9', mappings: 'stable_22'],
+    '1.9.4' : [forge: '1.9.4-12.17.0.2051', mappings: 'snapshot_20160518'],
+    '1.10.2': [forge: '1.10.2-12.18.3.2511', mappings: 'snapshot_20161111'],
+    '1.11.2': [forge: '1.11.2-13.20.1.2588', mappings: 'stable_32']
+]
 
-version = "1.0.0"
+def targetMc = project.property('mcVersion') ?: '1.10.2'
+def mcCfg = mcConfigs[targetMc]
+
+if (mcCfg == null) {
+    throw new GradleException("Version not supported ${targetMc}");
+}
+
+version = "1.1.0"
 group= "org.tenkuma.safezone" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = "safezone"
+archivesBaseName = "safezone-${targetMc}"
 
-sourceCompatibility = targetCompatibility = "1.6" // Need this here so eclipse task generates correctly.
+sourceCompatibility = targetCompatibility = "1.8" // Need this here so eclipse task generates correctly.
 compileJava {
-    sourceCompatibility = targetCompatibility = "1.6"
+    sourceCompatibility = targetCompatibility = "1.8"
+}
+
+repositories {
+    maven { url 'https://maven.cleanroommc.com' }
 }
 
 minecraft {
-    version = "1.10.2-12.18.3.2511"
+    version = "${mcCfg.forge}"
     runDir = "run"
     
     // the mappings can be changed at any time, and must be in the following format.
@@ -31,8 +53,12 @@ minecraft {
     // stable_#            stables are built at the discretion of the MCP team.
     // Use non-default mappings at your own risk. they may not allways work.
     // simply re-run your setup task after changing the mappings to update your workspace.
-    mappings = "snapshot_20161111"
+    mappings = mcCfg.mappings
     // makeObfSourceJar = false // an Srg named sources jar is made by default. uncomment this to disable.
+
+    replace '@GAMEVERSION@', "[${targetMc}]"
+    replace '@MODVERSION@', "[${version}]"
+    replaceIn 'SafeZone.java'
 }
 
 dependencies {
@@ -57,6 +83,23 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
+    def mixin = 'zone.rong:mixinbooter:11.13'
+    compile(mixin) {
+        transitive = false
+    }
+    annotationProcessor(mixin)
+}
+
+mixin {
+    add sourceSets.main, "mixins.safezone.refmap.json"
+}
+
+jar {
+    manifest {
+        attributes(
+                'MixinConfigs': 'mixins.safezone.json'
+        )
+    }
 }
 
 processResources
@@ -77,4 +120,18 @@ processResources
     from(sourceSets.main.resources.srcDirs) {
         exclude 'mcmod.info'
     }
+}
+
+def versions = ['1.8.9', '1.9.4', '1.10.2', '1.11.2']
+
+def versionTasks = versions.collect { mc ->
+    tasks.create(name: "build_${mc.replace('.', '_')}", type: GradleBuild) {
+        dir = project.projectDir
+        setTasks(['build'])
+        startParameter.projectProperties = [mcVersion: mc]
+    }
+}
+
+task buildAllVersions {
+    dependsOn versionTasks
 }

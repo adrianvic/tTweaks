@@ -1,0 +1,24 @@
+package org.tenkuma.safezone.mixin;
+
+import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraftforge.client.GuiIngameForge;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.tenkuma.safezone.Config;
+
+@Mixin(value = GuiIngameForge.class, remap = false)
+public abstract class MGuiIngameForge {
+    @Inject(method = { "renderToolHighlight", "renderToolHightlight" }, at = @At("HEAD"))
+    private void safezone$preToolHighlight(ScaledResolution res, CallbackInfo ci) {
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(0.0F, -Config.verticalOffset, 0.0F);
+    }
+
+    @Inject(method = { "renderToolHighlight", "renderToolHightlight" }, at = @At("RETURN"))
+    private void safezone$postToolHighlight(ScaledResolution res, CallbackInfo ci) {
+        GlStateManager.popMatrix();
+    }
+}

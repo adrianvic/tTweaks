@@ -37,7 +37,7 @@ public class Config {
             chatOffset = config.getFloat(
                     "chatOffset",
                     Configuration.CATEGORY_GENERAL,
-                    12,
+                    20,
                     0,
                     Float.MAX_VALUE,
                     "Chat offset. Chat spacing from hotbar is small, change this to separate the two."
