@@ -11,8 +11,6 @@ import java.util.Set;
 import java.util.UUID;
 
 public class SleepHealHandler {
-    private final Set<UUID> sleepingPlayers = new HashSet<UUID>();
-
     @SubscribeEvent
     public void onWakeUp(PlayerWakeUpEvent event) {
         EntityPlayer player = event.getEntityPlayer();

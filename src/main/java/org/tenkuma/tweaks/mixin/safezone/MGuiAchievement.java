@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.tenkuma.tweaks.Config;
 
-@Mixin(value = GuiAchievement.class, remap = true)
+@Mixin(value = GuiAchievement.class)
 public abstract class MGuiAchievement {
     @Inject(
             method = "updateAchievementWindow",

@@ -42,7 +42,10 @@ public class ConfigCommand implements ICommand {
         switch (args[0].toLowerCase()) {
             case "read": {
                 String prop = readProperty(args[1]);
-                if (prop == null) sender.addChatMessage(new TextComponentString("No value"));;
+                if (prop == null) {
+                    sender.addChatMessage(new TextComponentString("No value"));
+                    break;
+                }
                 sender.addChatMessage(new TextComponentString(prop));
                 break;
             }
@@ -88,11 +91,10 @@ public class ConfigCommand implements ICommand {
     String[] splitCategoryKey(String arg) {
         String[] splitArg = arg.split("\\.");
         String key = splitArg[splitArg.length - 1];
-        String catergory = String.join(".",
-                Arrays.stream(splitArg)
-                        .limit(splitArg.length - 1)
-                        .collect(Collectors.toList()
-                        ));
+        String catergory = Arrays.stream(splitArg)
+                .limit(splitArg.length - 1)
+                .collect(Collectors.joining(".")
+                );
 
         return new String[]{catergory, key};
     }
