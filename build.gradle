@@ -31,9 +31,9 @@ if (mcCfg == null) {
     throw new GradleException("Version not supported ${targetMc}");
 }
 
-version = "1.1.0"
-group= "org.tenkuma.safezone" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = "safezone-${targetMc}"
+version = "1.0.0"
+group= "org.tenkuma.tweaks" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
+archivesBaseName = "tweaks-${targetMc}"
 
 sourceCompatibility = targetCompatibility = "1.8" // Need this here so eclipse task generates correctly.
 compileJava {
@@ -58,7 +58,7 @@ minecraft {
 
     replace '@GAMEVERSION@', "[${targetMc}]"
     replace '@MODVERSION@', "[${version}]"
-    replaceIn 'SafeZone.java'
+    replaceIn 'Tweaks.java'
 }
 
 dependencies {
@@ -91,13 +91,13 @@ dependencies {
 }
 
 mixin {
-    add sourceSets.main, "mixins.safezone.refmap.json"
+    add sourceSets.main, "mixins.tweaks.refmap.json"
 }
 
 jar {
     manifest {
         attributes(
-                'MixinConfigs': 'mixins.safezone.json'
+                'MixinConfigs': 'mixins.tweaks.json'
         )
     }
 }
@@ -135,3 +135,6 @@ def versionTasks = versions.collect { mc ->
 task buildAllVersions {
     dependsOn versionTasks
 }
+
+runClient.outputs.upToDateWhen { false }
+runServer.outputs.upToDateWhen { false }

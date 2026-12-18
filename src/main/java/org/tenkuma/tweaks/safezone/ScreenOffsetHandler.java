@@ -1,9 +1,11 @@
-package org.tenkuma.safezone;
+package org.tenkuma.tweaks.safezone;
 
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import org.tenkuma.tweaks.Config;
+import org.tenkuma.tweaks.Tweaks;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -12,7 +14,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class OffsetHandler {
+public class ScreenOffsetHandler {
     private static final Method GET_TYPE_METHOD;
     private static final Field TYPE_FIELD;
 
@@ -70,7 +72,7 @@ public class OffsetHandler {
             try {
                 set.add(RenderGameOverlayEvent.ElementType.valueOf(name));
             } catch (IllegalArgumentException e) {
-                SafeZone.logger.info("{} ElementType is absent, continuing without touching it!");
+                Tweaks.logger.info("{} ElementType is absent, continuing without touching it!");
             }
         }
     }

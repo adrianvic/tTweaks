@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.tenkuma.tweaks.mixin",
+  "refmap": "mixins.tweaks.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "brewing.MEntityPotion",
+    "brewing.MItemPotion",
+    "brewing.MPotionHelper",
+    "sleepheal.MWorldServer"
+  ],
+  "client": [
+    "safezone.MGuiAchievement",
+    "safezone.MGuiIngameForge"
+  ]
+}
