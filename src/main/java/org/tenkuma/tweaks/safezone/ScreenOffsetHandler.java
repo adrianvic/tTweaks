@@ -22,6 +22,7 @@ public class ScreenOffsetHandler {
         Method m = null;
         Field f = null;
         try {
+            //noinspection JavaReflectionMemberAccess
             m = RenderGameOverlayEvent.class.getMethod("getType");
         } catch (NoSuchMethodException e) {
             try {

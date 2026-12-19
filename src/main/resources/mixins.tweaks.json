@@ -5,9 +5,6 @@
   "refmap": "mixins.tweaks.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
-    "brewing.MEntityPotion",
-    "brewing.MItemPotion",
-    "brewing.MPotionHelper",
     "sleepheal.MWorldServer"
   ],
   "client": [

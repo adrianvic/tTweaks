@@ -1,4 +1,4 @@
-package org.tenkuma.tweaks.command;
+package org.tenkuma.tweaks.mixin.command;
 
 import com.mojang.realmsclient.gui.ChatFormatting;
 import net.minecraft.command.ICommand;

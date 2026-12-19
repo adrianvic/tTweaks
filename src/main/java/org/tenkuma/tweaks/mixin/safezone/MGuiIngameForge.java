@@ -11,6 +11,7 @@ import org.tenkuma.tweaks.Config;
 
 @Mixin(value = GuiIngameForge.class, remap = false)
 public abstract class MGuiIngameForge {
+    @SuppressWarnings("UnresolvedMixinReference")
     @Inject(method = { "renderToolHighlight", "renderToolHightlight" }, at = @At("HEAD"))
     // the "hightlight" typo is present in older versions, add both
     private void safezone$preToolHighlight(ScaledResolution res, CallbackInfo ci) {
@@ -18,6 +19,7 @@ public abstract class MGuiIngameForge {
         GlStateManager.translate(0.0F, -Config.verticalOffset, 0.0F);
     }
 
+    @SuppressWarnings("UnresolvedMixinReference")
     @Inject(method = { "renderToolHighlight", "renderToolHightlight" }, at = @At("RETURN"))
     private void safezone$postToolHighlight(ScaledResolution res, CallbackInfo ci) {
         GlStateManager.popMatrix();

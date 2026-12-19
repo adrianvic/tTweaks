@@ -47,7 +47,7 @@ public class ExtendedPotionRecipe implements IBrewingRecipe {
     public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
         if (!isIngredient(ingredient) || !isInput(input)) return null;
 
-        boolean doCap = !(TIME_CAP >= 0);
+        boolean doCap = TIME_CAP >= 0;
 
         List<PotionEffect> initialEffects = PotionUtils.getEffectsFromStack(input);
         List<PotionEffect> strongerEffects = new ArrayList<>();
