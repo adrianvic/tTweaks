@@ -7,6 +7,7 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.Logger;
+import org.tenkuma.tweaks.experience.ExperienceEventHandler;
 import org.tenkuma.tweaks.realtime.RealTimeHandler;
 import org.tenkuma.tweaks.safezone.ScreenOffsetHandler;
 
@@ -36,6 +37,7 @@ public class Tweaks {
     public void postInit(FMLPostInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(new ScreenOffsetHandler());
         MinecraftForge.EVENT_BUS.register(new RealTimeHandler());
+        MinecraftForge.EVENT_BUS.register(new ExperienceEventHandler());
         VersionHandler.registerEvents(event);
     }
 

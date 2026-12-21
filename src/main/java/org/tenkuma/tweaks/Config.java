@@ -31,6 +31,13 @@ public class Config {
     public static boolean enableRealtime;
     public static String timezone;
 
+    // Experience
+    public static boolean changeMobXPDropAtNight;
+    public static int nightXPMultiplier;
+    public static boolean onlyMultiplyHostileMobs;
+    public static boolean disableExponentialXPLevels;
+    public static int xpBarSize;
+
     public static void load(File file) {
         CFG = new Configuration(file);
         CFG.load();
@@ -109,6 +116,25 @@ public class Config {
             timezone = CFG.getString(
                     "timezone", "realtime", ZoneId.systemDefault().toString(),
                     "Timezone that will be synced to your world time.");
+
+            // Experience
+            changeMobXPDropAtNight = CFG.getBoolean(
+                    "changeMobXPDropAtNight", "experience", true,
+                    "Whether to enable or not mob XP multiplier at night."
+            );
+
+            nightXPMultiplier = CFG.getInt("nightXPMultiplier", "experience", 2, 0, Integer.MAX_VALUE,
+                    "Multiplier for mob XP drop at night.");
+
+            onlyMultiplyHostileMobs = CFG.getBoolean("onlyMultiplyHostileMobs", "experience", true,
+                    "Whether or not only multiply hostile mob XP drops.");
+
+            disableExponentialXPLevels = CFG.getBoolean("disableExponentialXPLevels", "experience", false,
+                    "Whether or not only change Minecraft exponential XP levels for a constant experience points requirement..");
+
+            xpBarSize = CFG.getInt("xpBarSize", "experience", 150, 1, Integer.MAX_VALUE,
+                    "How many experience points are needed to level up.");
+
         } finally {
             if (CFG.hasChanged()) {
                 CFG.save();

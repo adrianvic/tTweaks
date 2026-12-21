@@ -1,10 +1,12 @@
 package org.tenkuma.tweaks.brewing;
 
 import net.minecraft.init.Items;
+import net.minecraft.item.ItemPotion;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.common.brewing.IBrewingRecipe;
 import org.tenkuma.tweaks.Config;
 import org.tenkuma.tweaks.Tweaks;
@@ -50,18 +52,6 @@ public class ExtendedPotionRecipe implements IBrewingRecipe {
 
         List<PotionEffect> initialEffects = PotionUtils.getEffectsFromStack(input);
 
-        Tweaks.logger.info("Potion metadata: {}", input.getMetadata());
-        Tweaks.logger.info("Effects found: {}", initialEffects.size());
-
-        for (PotionEffect effect : initialEffects) {
-            Tweaks.logger.info(
-                    "Effect: {}, duration: {}, amplifier: {}",
-                    effect.getEffectName(),
-                    effect.getDuration(),
-                    effect.getAmplifier()
-            );
-        }
-
         NBTTagList strongerEffects = new NBTTagList();
 
         int totalAddedTime = 0;
@@ -89,6 +79,8 @@ public class ExtendedPotionRecipe implements IBrewingRecipe {
 
         if (totalAddedTime == 0) return null;
 
+        ItemPotion potion = new ItemPotion();
+
         ItemStack stack = new ItemStack(
                 Items.potionitem, 1, input.getMetadata() & 0x4000
         );
@@ -100,6 +92,20 @@ public class ExtendedPotionRecipe implements IBrewingRecipe {
         }
 
         root.setTag("CustomPotionEffects", strongerEffects);
+
+        if (input != null) {
+            int orig = input.getItemDamage();
+            NBTTagCompound tag = input.getTagCompound();
+
+            int potionMeta = orig;
+
+            if (tag != null && tag.hasKey("OriginalPotion", 3))
+                potionMeta = tag.getInteger("OriginalPotion");
+
+            stack.setTagCompound(stack.getTagCompound() == null
+                    ? new NBTTagCompound() : stack.getTagCompound());
+            stack.getTagCompound().setInteger("OriginalPotion", potionMeta);
+        }
 
         return stack;
     }

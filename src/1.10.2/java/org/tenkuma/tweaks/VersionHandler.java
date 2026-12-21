@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.tenkuma.tweaks.brewing.ExtendedPotionRecipe;
-import org.tenkuma.tweaks.mixin.command.ConfigCommand;
+import org.tenkuma.tweaks.command.ConfigCommand;
 import org.tenkuma.tweaks.sleepheal.SleepHealEventHandler;
 
 public class VersionHandler {

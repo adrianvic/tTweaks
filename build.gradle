@@ -18,9 +18,9 @@ apply plugin: 'org.spongepowered.mixin'
 
 def mcConfigs = [
     '1.8.9' : [forge: '1.8.9-11.15.1.2318-1.8.9', mappings: 'stable_22', mixinFile: 'mixins.tweaks.18.json', set: "1.8.9"],
-    '1.9.4' : [forge: '1.9.4-12.17.0.2051', mappings: 'snapshot_20160518', mixinFile: 'mixins.tweaks.1112.json', set: "1.11.2"],
-    '1.10.2': [forge: '1.10.2-12.18.3.2511', mappings: 'snapshot_20161111', mixinFile: 'mixins.tweaks.1112.json', set: "1.11.2"],
-    '1.11.2': [forge: '1.11.2-13.20.1.2588', mappings: 'stable_32', mixinFile: 'mixins.tweaks.1112.json', set: "1.11.2"]
+    '1.9.4' : [forge: '1.9.4-12.17.0.2051', mappings: 'snapshot_20160518', mixinFile: 'mixins.tweaks.1112.json', set: "1.10.2"],
+    '1.10.2': [forge: '1.10.2-12.18.3.2511', mappings: 'snapshot_20161111', mixinFile: 'mixins.tweaks.1112.json', set: "1.10.2"],
+    '1.11.2': [forge: '1.11.2-13.20.1.2588', mappings: 'stable_32', mixinFile: 'mixins.tweaks.1112.json', set: "1.10.2"]
 ]
 
 def targetMc = project.findProperty('mcVersion') ?: '1.8.9'
