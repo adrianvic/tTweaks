@@ -1,12 +1,12 @@
 [
 {
-  "modid": "safezone",
-  "name": "Let Me See It",
-  "description": "Applies console-like safe zone to in-game UI.",
+  "modid": "tenkumatweaks",
+  "name": "tTweaks",
+  "description": "Various additions to Minecraft!",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "https://tenkuma.org",
-  "updateUrl": "https://github.com/adrianvic/LetMeSeeIt",
+  "updateUrl": "https://github.com/adrianvic/tTweaks",
   "authorList": ["tenkuma"],
   "credits": "tenkuma",
   "logoFile": "logo.png",
