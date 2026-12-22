@@ -13,7 +13,7 @@ import org.tenkuma.tweaks.safezone.ScreenOffsetHandler;
 
 @Mod(modid = Tweaks.modId, name = Tweaks.name, version = "@MODVERSION@", acceptedMinecraftVersions = "@GAMEVERSION@", dependencies = "required-after:mixinbooter")
 public class Tweaks {
-    public static final String modId = "tweaks";
+    public static final String modId = "tenkumatweaks";
     public static final String name = "Tweaks";
 
     public static Logger logger;
