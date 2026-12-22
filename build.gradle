@@ -54,7 +54,7 @@ minecraft {
 }
 
 dependencies {
-    def mixin = 'zone.rong:mixinbooter:11.13'
+    def mixin = 'zone.rong:mixinbooter:11.14'
     compile(mixin) {
         transitive = false
     }
@@ -86,7 +86,9 @@ mixin {
 jar {
     manifest {
         attributes(
-                MixinConfigs: "mixins.tweaks.json,${mcCfg.mixinFile}"
+                'FMLCorePlugin': 'org.tenkuma.tweaks.TweaksCore',
+                'FMLCorePluginContainsFMLMod': 'true',
+                'MixinConfigs': "mixins.tweaks.json,${mcCfg.mixinFile}"
         )
     }
 }
