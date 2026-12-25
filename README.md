@@ -1,4 +1,11 @@
-# tTewaks
+<p align="center">
+<img width="auto" height="100px" alt="tTweaks" src="src/main/resources/logo.png" />
+</p>
+
+<h1 align="center">tTewaks</h1>
+
+<hr>
+
 Random tweaks for old Minecraft Forge.
 
 This mod came to life after I found myself overwhelmed managing multiple tweak mods I have made (HealerBed, Let Me See It!, TimeKeeper, and one that became the **brewing** module).
@@ -7,6 +14,8 @@ This mod came to life after I found myself overwhelmed managing multiple tweak m
 The generated `tweaks.cfg` file is self-documented. It can be probed and written to by using the in-game command `/tfg`.
 
 ## Modules
+Every feature from modules are toggleable and customizable. If you feel the need for more options, please make an issue asking for it to be added.
+
 ### Sleep Heal
 A simple way to heal/feed the player when/after sleeping, with customizability in mind.
 
