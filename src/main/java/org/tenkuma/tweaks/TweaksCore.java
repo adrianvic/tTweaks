@@ -1,7 +1,12 @@
 package org.tenkuma.tweaks;
 
+import net.minecraftforge.fml.relauncher.CoreModManager;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
+import zone.rong.mixinbooter.IEarlyMixinLoader;
 
+import java.io.File;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -11,7 +16,12 @@ import java.util.Map;
  * AAAAAGHHH.
  * - tenkuma
  */
-public class TweaksCore implements IFMLLoadingPlugin {
+public class TweaksCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
+
+    @Override
+    public List<String> getMixinConfigs() {
+        return Arrays.asList("mixins.tweaks.json", "@MIXINFILE@");
+    }
 
     @Override
     public String[] getASMTransformerClass() {
@@ -30,6 +40,10 @@ public class TweaksCore implements IFMLLoadingPlugin {
 
     @Override
     public void injectData(Map<String, Object> data) {
+        Object location = data.get("coremodLocation");
+        if (location instanceof File) {
+            CoreModManager.getIgnoredMods().remove(((File) location).getName());
+        }
     }
 
     @Override

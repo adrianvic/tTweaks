@@ -50,7 +50,9 @@ minecraft {
 
     replace '@GAMEVERSION@', "[${targetMc}]"
     replace '@MODVERSION@', "[${version}]"
+    replace '@MIXINFILE@', mcCfg.mixinFile
     replaceIn 'Tweaks.java'
+    replaceIn 'TweaksCore.java'
 }
 
 dependencies {
@@ -87,8 +89,7 @@ jar {
     manifest {
         attributes(
                 'FMLCorePlugin': 'org.tenkuma.tweaks.TweaksCore',
-                'FMLCorePluginContainsFMLMod': 'true',
-                'MixinConfigs': "mixins.tweaks.json,${mcCfg.mixinFile}"
+                'FMLCorePluginContainsFMLMod': 'true'
         )
     }
 }

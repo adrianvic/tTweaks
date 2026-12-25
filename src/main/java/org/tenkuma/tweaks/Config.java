@@ -38,6 +38,11 @@ public class Config {
     public static boolean disableExponentialXPLevels;
     public static int xpBarSize;
 
+    // Chat
+    public static boolean enableChatRestore;
+    public static int chatRestoreLimit;
+    public static boolean useGlobalChatHistory;
+
     public static void load(File file) {
         CFG = new Configuration(file);
         CFG.load();
@@ -82,7 +87,7 @@ public class Config {
             );
 
             chatOffset = CFG.getFloat(
-                    "chatOffset", "safezone", 20, 0, Float.MAX_VALUE,
+                    "chatOffset", "safezone", 0, 0, Float.MAX_VALUE,
                     "Chat offset. Chat spacing from hotbar is small, change this to separate the two."
             );
 
@@ -135,6 +140,15 @@ public class Config {
             xpBarSize = CFG.getInt("xpBarSize", "experience", 150, 1, Integer.MAX_VALUE,
                     "How many experience points are needed to level up.");
 
+            // Chat
+            enableChatRestore = CFG.getBoolean("enableChatRestore", "chat", true,
+                    "Enable chat saving when leaving and restoring when joining.");
+
+            chatRestoreLimit = CFG.getInt("chatRestoreLimit", "chat", 100, 1, Integer.MAX_VALUE,
+                    "Limit of chat messages to restore.");
+
+            useGlobalChatHistory = CFG.getBoolean("useGlobalChatHistory", "chat", false,
+                    "Save and load a single chat history for all worlds.");
         } finally {
             if (CFG.hasChanged()) {
                 CFG.save();

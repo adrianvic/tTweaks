@@ -7,7 +7,7 @@ import org.tenkuma.tweaks.Config;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-public class RealTimeHandler {
+public class RealTimeEventHandler {
     @SubscribeEvent
     public void onWorldTickEvent(TickEvent.WorldTickEvent event) {
         if (!Config.enableRealtime) return;
