@@ -4,8 +4,6 @@
 
 <h1 align="center">tTewaks</h1>
 
-<hr>
-
 Random tweaks for old Minecraft Forge.
 
 This mod came to life after I found myself overwhelmed managing multiple tweak mods I have made (HealerBed, Let Me See It!, TimeKeeper, and one that became the **brewing** module).
