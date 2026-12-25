@@ -2,7 +2,7 @@
 <img width="auto" height="100px" alt="tTweaks" src="src/main/resources/logo.png" />
 </p>
 
-<h1 align="center">tTewaks</h1>
+<h1 align="center">tTweaks</h1>
 
 Random tweaks for old Minecraft Forge.
 
